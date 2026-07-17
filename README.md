@@ -1,43 +1,119 @@
 # Fibonacci API
 
-There is a need for a Rest (or Rest-like) API that can receive an index "n" and returns the Fibonacci value that corresponds to the given index, and you have been tasked with implementing the first version of this API.
+> A minimal REST API that returns the Fibonacci number for a given index.
 
-## Instructions
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-Run the project and execute the route "localhost:8000/fibonacci". Here you can get all the fibonacci numbers adding the index param. For example:
+## Overview
 
-* localhost:8000/fibonacci/6 will send 8.
-* localhost:8000/fibonacci/3 will send 2.
-* And so on...
+Fibonacci API is a small Express service that receives an index `n` and returns
+the Fibonacci value at that position. The value is computed iteratively, building
+the sequence up to the requested index, so responses are fast and avoid the deep
+recursion that a naive recursive approach would incur.
 
-### Dependencies
+## Tech Stack
 
-* Node
-* Yarn
-* Nodemon
-* Express
-* Windows
+- **Node.js** — runtime
+- **Express** (`^4.17.1`) — HTTP server and routing
+- **Nodemon** (`^2.0.12`) — development auto-reload (dev dependency)
 
-### Installing
+## Endpoints
 
-* Download the main branch.
-* Install the dependecies with "yarn install".
-* That's all :)
+### `GET /fibonacci/:index`
 
-### Executing program
+Returns the Fibonacci number at the given zero-based index.
 
-* Open the project file with your favorite prompt.
-* Execute;
+| Parameter | Type    | Description                                     |
+|-----------|---------|-------------------------------------------------|
+| `index`   | integer | Position in the Fibonacci sequence (path param) |
+
+The sequence is seeded as `[0, 1]`, so:
+
+- index `0` → `0`
+- index `1` → `1`
+- index `3` → `2`
+- index `6` → `8`
+
+The response body is the raw JSON number (not wrapped in an object).
+
+## Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/AckerCoder/fibonacci-api.git
+cd fibonacci-api
+yarn install
 ```
+
+## Running the Project
+
+Start the server directly with Node:
+
+```bash
 node src
 ```
 
-## Routes
-We decided to set the fibonacci functionality in its respectivly route and not in the index one just in case we want to add more functionalities to the project in the future.
+Or, for development with auto-reload via the installed Nodemon:
 
-## Authors
+```bash
+npx nodemon src
+```
 
-Contributors names and contact info
+The server listens on the port defined by the `PORT` environment variable, or
+`8000` by default. On startup it logs:
 
-Miguel Zegarra
-[@email](armando.zegarra@ucsp.edu.pe)
+```
+Server is up on port 8000
+```
+
+## Usage
+
+Request the Fibonacci value at index `6`:
+
+```bash
+curl http://localhost:8000/fibonacci/6
+```
+
+Response:
+
+```json
+8
+```
+
+Another example, index `3`:
+
+```bash
+curl http://localhost:8000/fibonacci/3
+```
+
+Response:
+
+```json
+2
+```
+
+## Project Structure
+
+```
+fibonacci-api/
+├── src/
+│   ├── index.js                  # Entry point — starts the HTTP server
+│   ├── app.js                    # Express app setup and router wiring
+│   ├── routers/
+│   │   └── fibonacci.router.js   # GET /fibonacci/:index route
+│   └── utils/
+│       └── fibonacci.utils.js    # Iterative Fibonacci computation
+├── package.json
+└── yarn.lock
+```
+
+The Fibonacci logic lives in its own dedicated router rather than in the entry
+file, so additional routes and functionality can be added later without touching
+the server bootstrap.
+
+## Author
+
+Miguel Zegarra — [armando.zegarra@ucsp.edu.pe](mailto:armando.zegarra@ucsp.edu.pe)
